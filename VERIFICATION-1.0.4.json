@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-17",
+  "version": "1.0.4",
+  "runtime": "DeepSeek Harness 0.3.0-rc.3",
+  "scope": "Host compatibility with DSH 0.3.0-rc.3 Cordis 4.2.1; client bundle rebuilt with matching remote-info helper.",
+  "rootCause": "dist/index.js bundled @deepseek-ai/dsh-typert-protocol and @deepseek-ai/cordis from 0.2.2-rc.1. TypertRemoteService called the removed ctx.root while constructing the dailyWorkspace service, so the service never became available although the Remote descriptors were registered; clients then received typert gateway: dailyWorkspace/list: active Service \"dailyWorkspace\" is unavailable. package.json engines.dsh also excluded 0.3.0 pre-releases.",
+  "change": {
+    "enginesDsh": ">=0.3.0-rc.3 <0.4.0",
+    "sdk": ".sdk/node_modules holds packages extracted from the installed DSH 0.3.0-rc.3 app.asar: dsh-typert-protocol, cordis 4.2.1, cosmokit, dsh-error, dsh-brand, dsh-util-values.",
+    "build": "scripts/build.mjs aliases the Host bundle to the 0.3.0-rc.3 Typert/Cordis helpers and accepts `host`/`client` targets; dist/index.js and dist/client.js rebuilt.",
+    "rollback": "Backup of the original package.json, build.mjs, dist/index.js and dist/client.js is in .backup-dsh030-20261217-105854/."
+  },
+  "automatedChecks": {
+    "build": "node scripts/build.mjs -> built host and client",
+    "syntax": "node --check dist/index.js and dist/client.js passed",
+    "tests": "node --test --test-isolation=none test/*.test.mjs -> 64 tests, 63 passed, 1 skipped (real-SDK integration requires DSH_REAL_SDK_ROOT), 0 failed",
+    "mountSmoke": "Real Cordis 4.2.1 + rebuilt dist/index.js with stub injected services -> plugin fiber ACTIVE, 6 invocations registered, ctx.get('dailyWorkspace') is a service object with namespace dailyWorkspace. Original 1.0.3 bundle under the same Cordis yields ctx.get('dailyWorkspace') undefined."
+  },
+  "pendingUserVerification": [
+    "In the running Desktop app, open the 临时任务 panel and confirm the list loads without the active Service error.",
+    "Create or reopen a temporary task and verify its session and folders still work.",
+    "If the running Host did not pick up the HMR rebuild, fully quit and reopen DeepSeek Harness once."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-11",
+  "version": "1.0.3",
+  "runtime": "DeepSeek Harness 0.2.2-rc.1",
+  "buildRevision": "20261111.1",
+  "scope": "Web chat chrome only. Host task service, Remote binding and locale files unchanged.",
+  "change": {
+    "removed": ["page header title", "page description line", "always-visible sign-in banner with dismissment"],
+    "added": ["single compact toolbar (back/forward/reload icons, page title, address, status, official-home icon)", "sign-in hint shown only on the official sign-in page, with the reason in its tooltip"],
+    "loginPersistence": "Unchanged by design: the DSH desktop host allocates an in-process, randomly named, non-persistent webview partition (dsh-sidebar-browser-<uuid>, no persist: prefix) and validates it on attach, so cookies and web storage never reach disk. The plugin cannot persist the sign-in. The DeepSeek auth cookie is HttpOnly and the site sends frame-ancestors 'none', so no plugin-side workaround exists."
+  },
+  "automatedChecks": {
+    "build": "node scripts/build.mjs -> dist/index.js, dist/client.js",
+    "clientSyntax": "node --check dist/client.js passed",
+    "tests": { "command": "node --test --test-isolation=none test/*.test.mjs", "passed": 63, "failed": 0, "skipped": 1, "skipReason": "remote-scope real SDK test needs DSH_REAL_SDK_ROOT" },
+    "webChatTests": { "passed": 19, "failed": 0, "newCases": ["compact toolbar without header/description/banner", "sign-in hint only on sign-in page", "navigation availability and loading status", "missing desktop bridge explanation", "compact error alert with retry", "locale copy contract"] }
+  },
+  "pendingUserVerification": [
+    "Quit DSH completely and reopen; confirm the new toolbar renders and the panel still loads the official site.",
+    "Confirm the sign-in hint appears only on the official sign-in page.",
+    "Confirm light and dark theme appearance in the real window (static preview was rendered from the same chrome factory with dark tokens)."
+  ]
+}

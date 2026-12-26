@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-05",
+  "version": "1.0.2",
+  "runtime": "DeepSeek Harness 0.2.2-rc.1",
+  "buildRevision": "20261105.3",
+  "repairedFailure": "Cold Client Context rejected remote.dailyWorkspace access without an explicit injection declaration.",
+  "nativeInstallation": { "application": "applied", "warnings": [], "serviceActive": true },
+  "automatedTests": { "passed": 59, "failed": 0, "skipped": 0, "realDshSdkIntegration": true, "command": "DSH_REAL_SDK_ROOT=<matching-sdk> node --test --test-isolation=none test/*.test.mjs" },
+  "realColdStart": {
+    "oldHostConfirmedStopped": true,
+    "userPerformedNormalQuit": true,
+    "newProcessStartLocal": "2026-11-05T10:03:38+08:00",
+    "mainWindowLoaded": true,
+    "bothPluginEntriesPresent": true,
+    "newBootCrashLog": false,
+    "taskServiceListSucceeded": true,
+    "pluginRelatedHostErrors": []
+  },
+  "previousNativeChecks": {
+    "createBlankSession": true,
+    "retryUsesSameTask": true,
+    "reopenUsesSameSession": true,
+    "archiveRestorePreservesFiles": true,
+    "archivedTaskCannotBeOpenedWithoutRestore": true,
+    "taskFolders": ["inputs", "work", "outputs"],
+    "testSessionTurnCount": 0,
+    "verificationTaskArchived": true
+  },
+  "uiChecks": {
+    "officialWebPageDisplayed": "confirmed by user on initial installation; webpage module unchanged",
+    "loginAndWebMessageSending": "not automated; user controlled",
+    "temporaryTaskMouseWorkflow": "not end-to-end verified; real SDK wire and native service operations verified",
+    "lightAndDarkVisualReview": "not verified due unavailable screenshot capture"
+  },
+  "knownLimits": [
+    "Native browser cookies and storage do not survive a DSH process restart.",
+    "Independent directories are created through this plugin's New task entry; native New session keeps its own workspace behavior.",
+    "Task files are preserved on archive and uninstall.",
+    "Multiple independent Host processes must not write the same task root concurrently."
+  ]
+}

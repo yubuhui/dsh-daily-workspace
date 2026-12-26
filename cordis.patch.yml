@@ -1,0 +1,4 @@
+- insert:
+    - id: local-daily-workspace
+      name: '@local/dsh-daily-workspace'
+      config: {}
